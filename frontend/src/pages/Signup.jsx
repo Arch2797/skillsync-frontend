@@ -69,11 +69,3 @@ function Signup() {
 }
 
 export default Signup;
-
-// function Signup() {
-//   return (
-//     <h1>signup page working</h1>
-//   );
-// }
-
-// export default Signup;
