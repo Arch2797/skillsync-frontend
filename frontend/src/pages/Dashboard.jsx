@@ -1,9 +1,13 @@
+import { Link } from "react-router-dom";
+
 function Dashboard() {
     return (
         <div>
 
             <h1>SkillSync Dashboard</h1>
-            <p>Login successful</p>
+            <Link to="/profile">
+            Go to Profile
+            </Link>
 
         </div>
     );
