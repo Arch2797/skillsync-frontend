@@ -29,6 +29,9 @@ function Dashboard() {
       <Link to="/upload">Upload Resume</Link>
       <br />
 
+      <Link to="/career-goal">Career Goal & Skill Analysis</Link>
+      <br />
+
       <h3>Resume Status</h3>
 
       {hasResume === null ? (
