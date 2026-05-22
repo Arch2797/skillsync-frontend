@@ -7,7 +7,6 @@ function Profile() {
         experience_years: 0,
         has_career_gap: false,
         career_gap_months: 0,
-        target_role: "",
     });
 
     useEffect(() => {
@@ -100,19 +99,6 @@ function Profile() {
               />
             </div>
           )}
-          <br />
-
-          <div>
-            <lable>Target Role</lable>
-            <br />
-            <input
-              type="text"
-              name="target_role"
-              placeholder="e.g. Backend Developer"
-              value={profileData.target_role}
-              onChange={handleChange}
-            />
-          </div>
           <br />
 
           <button type="submit">Save Profile</button>
