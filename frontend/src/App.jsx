@@ -5,6 +5,7 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import ResumeUpload from "./pages/ResumeUpload";
+import CareerGoal from "./pages/CareerGoal";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -47,6 +48,15 @@ function App() {
         element={
           <ProtectedRoute>
             <ResumeUpload/>
+          </ProtectedRoute>
+        }
+        />
+
+        <Route 
+        path="/career-goal"
+        element={
+          <ProtectedRoute>
+            <CareerGoal/>
           </ProtectedRoute>
         }
         />
