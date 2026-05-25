@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import ResumeUpload from "./pages/ResumeUpload";
 import CareerGoal from "./pages/CareerGoal";
+import SkillAnalysis from "./pages/SkillAnalysis";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -57,6 +58,15 @@ function App() {
         element={
           <ProtectedRoute>
             <CareerGoal/>
+          </ProtectedRoute>
+        }
+        />
+
+        <Route 
+        path="/analysis"
+        element={
+          <ProtectedRoute>
+            <SkillAnalysis/>
           </ProtectedRoute>
         }
         />
