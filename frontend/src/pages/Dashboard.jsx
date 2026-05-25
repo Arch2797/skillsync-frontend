@@ -29,7 +29,12 @@ function Dashboard() {
       <Link to="/upload">Upload Resume</Link>
       <br />
 
-      <Link to="/career-goal">Career Goal & Skill Analysis</Link>
+      <Link to="/career-goal">Career Goal</Link>
+      <br />
+
+      <h2>Career Insights</h2>
+
+      <Link to="/analysis">View Skill Analysis</Link>
       <br />
 
       <h3>Resume Status</h3>
