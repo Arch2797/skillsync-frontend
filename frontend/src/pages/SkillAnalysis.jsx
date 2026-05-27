@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
+import Navbar from "../components/Navbar";
 
 function SkillAnalysis() {
   const [analysisData, setAnalysisData] = useState(null);
@@ -54,6 +55,7 @@ function SkillAnalysis() {
 
   return (
     <div>
+      <Navbar/>
       <h1>Skill Analysis</h1>
       <h2>Traget Role: {analysisData.target_role}</h2>
       <h3>Match Score: {analysisData.match_score}%</h3>

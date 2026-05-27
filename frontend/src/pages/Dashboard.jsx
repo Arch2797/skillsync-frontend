@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import API from "../services/api";
+import Navbar from "../components/Navbar";
 
 function Dashboard() {
   const [hasResume, setHasResume] = useState(null);
@@ -21,6 +22,7 @@ function Dashboard() {
 
   return (
     <div>
+      <Navbar/>
       <h1>SkillSync Dashboard</h1>
       <Link to="/profile">Go to Profile</Link>
 

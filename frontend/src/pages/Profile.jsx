@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import Navbar from "../components/Navbar";
 
 function Profile() {
 
@@ -57,6 +58,7 @@ function Profile() {
 
     return (
       <div>
+        <Navbar/>
         <h1>User Profile</h1>
         <form onSubmit={handleUpdate}>
 

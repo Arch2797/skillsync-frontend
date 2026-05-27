@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import Navbar from "../components/Navbar";
 
 function ResumeUpload() {
   const [file, setFile] = useState(null);
@@ -52,6 +53,7 @@ function ResumeUpload() {
 
   return (
     <div>
+      <Navbar/>
       <h1>Upload Resume</h1>
 
       <form onSubmit={handleUpload}>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
+import Navbar from "../components/Navbar";
 
 function CareerGoal() {
   const [targetRole, setTargetRole] = useState("");
@@ -58,6 +59,7 @@ function CareerGoal() {
 
   return (
     <div>
+      <Navbar/>
       <h1>Career Goal</h1>
       <p>
         Choose your target role manually or get recommendations based on your
