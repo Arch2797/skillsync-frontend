@@ -57,6 +57,15 @@ function SkillAnalysis() {
     <div>
       <Navbar/>
       <h1>Skill Analysis</h1>
+
+      <p>
+        Understand your role readiness,
+        missing skills, roadmap, and
+        recommended projects.
+      </p>
+
+      <hr/>
+
       <h2>Traget Role: {analysisData.target_role}</h2>
       <h3>Match Score: {analysisData.match_score}%</h3>
       <hr />

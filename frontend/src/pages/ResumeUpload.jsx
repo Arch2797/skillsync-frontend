@@ -56,6 +56,14 @@ function ResumeUpload() {
       <Navbar/>
       <h1>Upload Resume</h1>
 
+      <p>
+        Upload your latest resume in PDF
+        format so SkillSync can analyze
+        your skills and career readiness.
+      </p>
+
+      <hr/>
+
       <form onSubmit={handleUpload}>
         <label>Upload Resume (PDF only)</label>
         <br />

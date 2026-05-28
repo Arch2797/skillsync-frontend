@@ -61,11 +61,14 @@ function CareerGoal() {
     <div>
       <Navbar/>
       <h1>Career Goal</h1>
+
       <p>
         Choose your target role manually or get recommendations based on your
         resume.
       </p>
+
       <hr />
+      
       <h2>I Know My Target Role</h2>
 
       <label>Select Target Role</label>

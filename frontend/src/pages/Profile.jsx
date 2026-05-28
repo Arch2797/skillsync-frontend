@@ -60,6 +60,15 @@ function Profile() {
       <div>
         <Navbar/>
         <h1>User Profile</h1>
+        
+        <p>
+          Manage your career background
+          information including experience
+          and career gap details.
+        </p>
+
+        <hr/>
+
         <form onSubmit={handleUpdate}>
 
           <div>
