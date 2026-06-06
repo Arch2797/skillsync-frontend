@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import "../styles/navbar.css";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -11,26 +12,20 @@ function Navbar() {
   };
 
   return (
-    <nav
-      styel={{
-        borderBottom: "1px solid lightgray",
-        padding: "15px",
-        marginBottom: "25px",
-      }}
-    >
-      <h2>SkillSync</h2>
-      <div>
-        <Link to="/dashboard">Dashboard</Link>
+    <nav className="navbar">
+      <h2 className="navbar-title">SkillSync</h2>
+      <div className="navbar-links">
+        <Link to="/dashboard" className="nav-link">Dashboard</Link>
         {" | "}
-        <Link to="/profile">Profile</Link>
+        <Link to="/profile" className="nav-link">Profile</Link>
         {" | "}
-        <Link to="/upload">Resume</Link>
+        <Link to="/upload" className="nav-link">Resume</Link>
         {" | "}
-        <Link to="/career-goal">Career Goal</Link>
+        <Link to="/career-goal" className="nav-link">Career Goal</Link>
         {" | "}
-        <Link to="/analysis">Analysis</Link>
+        <Link to="/analysis" className="nav-link">Analysis</Link>
         {" | "}
-        <button onClick={handleLogout}>Logout</button>
+        <button className="logout-btn" onClick={handleLogout}>Logout</button>
       </div>
     </nav>
   );

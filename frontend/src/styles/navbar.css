@@ -1,0 +1,36 @@
+.navbar {
+    border-bottom: 1px solid lightgray;
+    padding: 15px 30px;
+    margin-bottom: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+}
+
+.navbar-title {
+    margin: 0;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: black;
+}
+
+.nav-link:hover {
+    text-decoration: none;
+}
+
+.logout-btn {
+    padding: 8px 14px;
+    cursor: pointer;
+}
