@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
+import "../styles/dashboard.css";
 
 function Dashboard() {
   const [hasResume, setHasResume] = useState(null);
@@ -29,85 +30,60 @@ function Dashboard() {
   return (
     <div>
       <Navbar />
-      <h1>Dashboard</h1>
+      <div className="dashboard-container">
+        <h1 className="dashboard-title">Dashboard</h1>
 
-      <p>
-        Welcome to SkillSync. Track your resume, career goal, and skill
-        readiness journey.
-      </p>
+        <p className="dashboard-description">
+          Welcome to SkillSync. Track your resume, career goal, and skill
+          readiness journey.
+        </p>
 
-      <hr />
+        <hr />
 
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-          flexwrap: "wrap",
-          marginTop: "20px",
-        }}
-      >
-        <div
-          style={{
-            border: "1px solid lightgray",
-            padding: "20px",
-            width: "250px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Profile</h3>
+        <div className="dashboard-cards">
+          <div className="dashboard-card">
+            <h3>Profile</h3>
 
-          <p>Update your experience and career gap details.</p>
+            <p>Update your experience and career gap details.</p>
 
-          <Link to="/profile">Go to Profile</Link>
-        </div>
+            <Link to="/profile" className="dashboard-link">
+              Go to Profile
+            </Link>
+          </div>
 
-        <div
-          style={{
-            border: "1px solid lightgray",
-            padding: "20px",
-            width: "250px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Career Goal</h3>
+          <div className="dashboard-card">
+            <h3>Career Goal</h3>
 
-          <p>{targetRole ? targetRole : "Not selected"}</p>
-          <Link to="/career-goal">Update Goal</Link>
-        </div>
+            <p>{targetRole ? targetRole : "Not selected"}</p>
+            <Link to="/career-goal" className="dashboard-link">
+              Update Goal
+            </Link>
+          </div>
 
-        <div
-          style={{
-            border: "1px solid lightgray",
-            padding: "20px",
-            width: "250px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Skill Analysis</h3>
+          <div className="dashboard-card">
+            <h3>Skill Analysis</h3>
 
-          <p>View your role readiness, roadmap, and recommended projects.</p>
-          <Link to="/analysis">View Skill Analysis</Link>
-        </div>
+            <p>View your role readiness, roadmap, and recommended projects.</p>
+            <Link to="/analysis" className="dashboard-link">
+              View Skill Analysis
+            </Link>
+          </div>
 
-        <div
-          style={{
-            border: "1px solid lightgray",
-            padding: "20px",
-            width: "250px",
-            borderRadius: "10px",
-          }}
-        >
-          <h3>Resume Status</h3>
+          <div className="dashboard-card">
+            <h3>Resume Status</h3>
 
-          {hasResume === null ? (
-            <p>Checking status...</p>
-          ) : hasResume ? (
-            <p>Resume Uploaded</p>
-          ) : (
-            <p>No Resume Uploaded</p>
-          )}
+            {hasResume === null ? (
+              <p>Checking status...</p>
+            ) : hasResume ? (
+              <p>Resume Uploaded</p>
+            ) : (
+              <p>No Resume Uploaded</p>
+            )}
 
-          <Link to="/upload">Manage Resume</Link>
+            <Link to="/upload" className="dashboard-link">
+              Manage Resume
+            </Link>
+          </div>
         </div>
       </div>
     </div>
