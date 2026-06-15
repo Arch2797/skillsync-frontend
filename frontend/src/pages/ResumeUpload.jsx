@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
+import "../styles/resumeUpload.css";
 
 function ResumeUpload() {
   const [file, setFile] = useState(null);
@@ -21,6 +22,7 @@ function ResumeUpload() {
     }
 
     setFile(selectedFile);
+    setMessage("");
   };
 
   const handleUpload = async (e) => {
@@ -53,29 +55,36 @@ function ResumeUpload() {
 
   return (
     <div>
-      <Navbar/>
-      <h1>Upload Resume</h1>
+      <Navbar />
+      <div className="resume-container">
+        <h1 className="resume-title">Upload Resume</h1>
 
-      <p>
-        Upload your latest resume in PDF
-        format so SkillSync can analyze
-        your skills and career readiness.
-      </p>
+        <p className="resume-description">
+          Upload your latest resume in PDF format so SkillSync can analyze your
+          skills and career readiness.
+        </p>
 
-      <hr/>
+        <hr />
+        <div className="resume-card">
+          <form onSubmit={handleUpload}>
+            <label className="resume-label">Upload Resume (PDF only)</label>
+            <br />
+            <input
+              type="file"
+              accept=".pdf"
+              onChange={handleFileChange}
+              className="resume-input"
+            />
+            <br />
+            <button type="submit" disabled={loading} className="upload-btn">
+              {loading ? "Uploading..." : "Upload Resume"}
+            </button>
+          </form>
+          <br />
 
-      <form onSubmit={handleUpload}>
-        <label>Upload Resume (PDF only)</label>
-        <br />
-        <input type="file" accept=".pdf" onChange={handleFileChange} />
-        <br />
-        <button type="submit">
-          {loading ? "Uploading..." : "Upload Resume"}
-        </button>
-      </form>
-      <br />
-
-      {message && <p>{message}</p>}
+          {message && <p className="message">{message}</p>}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,82 @@
+.resume-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 30px;
+}
+
+.resume-title {
+    margin-bottom: 10px;
+}
+
+.resume-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.resume-card {
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 30px auto 0 auto;
+    max-width: 500px;
+    text-align: center;
+}
+
+.resume-card form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resume-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600px;
+}
+
+.resume-input {
+    margin: 20px 0 25px 0;
+}
+
+.resume-input::file-selector-button {
+    margin-right: 35px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.upload-btn {
+    padding: 12px 20px;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.upload-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.message {
+    margin-top: 20px;
+    font-weight: 500px;
+}
+
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .resume-container {
+        padding: 15px;
+    }
+
+    .upload-btn {
+        width: 100%;
+    }
+
+    .resume-title,
+    .resume-description {
+        text-align: center;
+    }
+}
