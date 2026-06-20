@@ -1,0 +1,130 @@
+.career-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px 30px;
+    box-sizing: border-box;
+}
+
+.career-title {
+    margin-bottom: 10px;
+}
+
+.career-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.goal-sections {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.goal-card {
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    padding: 25px;
+    width: 480px;
+    max-width: 100%;
+    min-height: 250px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.goal-card h2 {
+    margin-top: 0;
+}
+
+.goal-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.goal-select {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.goal-btn {
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.goal-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.roles-container {
+    margin-top: 25px;
+}
+
+.role-card {
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.role-card h3 {
+    margin-top: 0;
+}
+
+.role-btn {
+    margin-top: auto;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.goal-card:hover,
+.role-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+    .career-container {
+        padding: 20px;
+    }
+
+    .goal-card {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 576px) {
+    .career-container {
+        padding: 15px;
+    }
+
+    .career-title,
+    .career-description {
+        text-align: center;
+    }
+
+    .goal-btn,
+    .role-btn {
+        width: 100%;
+    }
+
+    .goal-card {
+        width: 100%;
+    }
+
+    .goal-select {
+        width: 100%;
+        font-size: 14px;
+    }
+}

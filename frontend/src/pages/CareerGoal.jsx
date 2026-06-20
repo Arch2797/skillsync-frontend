@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
+import "../styles/careerGoal.css";
 
 function CareerGoal() {
   const [targetRole, setTargetRole] = useState("");
@@ -14,7 +15,7 @@ function CareerGoal() {
 
   const saveTargetRole = async (selectedRole) => {
     try {
-      const profileResponse = await API.get("/users/profile");
+      const profileResponse = await API.get("/users/profile/");
 
       const profileData = profileResponse.data;
 
@@ -59,76 +60,90 @@ function CareerGoal() {
 
   return (
     <div>
-      <Navbar/>
-      <h1>Career Goal</h1>
+      <Navbar />
+      <div className="career-container">
+        <h1 className="career-title">Career Goal</h1>
 
-      <p>
-        Choose your target role manually or get recommendations based on your
-        resume.
-      </p>
+        <p className="career-description">
+          Choose your target role manually or get recommendations based on your
+          resume.
+        </p>
 
-      <hr />
-      
-      <h2>I Know My Target Role</h2>
+        <hr />
+        <div className="goal-sections">
+          <div className="goal-card">
+            <h2>I Know My Target Role</h2>
 
-      <label>Select Target Role</label>
+            <label className="goal-label">Select Target Role</label>
 
-      <br />
+            <select
+              value={targetRole}
+              onChange={(e) => setTargetRole(e.target.value)}
+              className="goal-select"
+            >
+              <option value="">Select Target Role</option>
 
-      <select
-        value={targetRole}
-        onChange={(e) => setTargetRole(e.target.value)}
-      >
-        <option value="">Select Target Role</option>
+              <option value="Backend Developer">Backend Developer</option>
 
-        <option value="Backend Developer">Backend Developer</option>
+              <option value="Frontend Developer">Frontend Developer</option>
 
-        <option value="Frontend Developer">Frontend Developer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
 
-        <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="Data Scientist">Data Scientist</option>
 
-        <option value="Data Scientist">Data Scientist</option>
+              <option value="Data Analyst">Data Analyst</option>
 
-        <option value="Data Analyst">Data Analyst</option>
+              <option value="Machine Learning Engineer">
+                Machine Learning Engineer
+              </option>
 
-        <option value="Machine Learning Engineer">
-          Machine Learning Engineer
-        </option>
+              <option value="DevOps Engineer">DevOps Engineer</option>
 
-        <option value="DevOps Engineer">DevOps Engineer</option>
+              <option value="Cloud Engineer">Cloud Engineer</option>
 
-        <option value="Cloud Engineer">Cloud Engineer</option>
+              <option value="Cyber Security Engineer">
+                Cyber Security Engineer
+              </option>
 
-        <option value="Cyber Security Engineer">Cyber Security Engineer</option>
+              <option value="QA / Test Engineer">QA / Test Engineer</option>
+            </select>
 
-        <option value="QA / Test Engineer">QA / Test Engineer</option>
-      </select>
-      <br />
+            <button className="goal-btn" onClick={handleManualRole}>
+              Analyze Skills
+            </button>
+          </div>
 
-      <button onClick={handleManualRole}>Analyze Skills</button>
-      <hr />
+          <div className="goal-card">
+            <h2>Not Sure About Role?</h2>
+            <p>
+              Get personalized recommendations based on your uploaded resume.
+            </p>
+            <button
+              className="goal-btn"
+              onClick={handleRecommendations}
+              disabled={loading}
+            >
+              {loading ? "Finding Roles..." : "Get Recommendations"}
+            </button>
 
-      <h2>Not Sure About Role?</h2>
-      <button onClick={handleRecommendations}>Get Role Recommendations</button>
-      <br />
+            <div className="roles-container">
+              {roles.map((item, index) => (
+                <div key={index} className="role-card">
+                  <h3>{item.role}</h3>
+                  <p>Match Score: {item.match_score}%</p>
 
-      {loading && <p>Finding best roles...</p>}
-
-      {roles.map((item, index) => (
-        <div
-          key={index}
-          style={{
-            border: "1px solid black",
-            padding: "10px",
-            marginBottom: "10px",
-          }}
-        >
-          <h3>{item.role}</h3>
-          <p>Match Score: {item.match_score}%</p>
-
-          <button onClick={() => saveTargetRole(item.role)}>Choose Role</button>
+                  <button
+                    className="role-btn"
+                    onClick={() => saveTargetRole(item.role)}
+                  >
+                    Choose Role
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      ))}
+      </div>
     </div>
   );
 }
