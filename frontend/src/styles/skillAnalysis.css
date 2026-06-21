@@ -1,0 +1,150 @@
+.analysis-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 30px;
+}
+
+.analysis-title {
+    margin-bottom: 10px;
+}
+
+.analysis-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.summary-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.summary-card {
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+}
+
+.summary-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.summary-score {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.score-high {
+    color: green;
+}
+
+.score-medium {
+    color: orange;
+}
+
+.score-low {
+    color: red;
+}
+
+.skills-section {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.skill-card {
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    padding: 20px;
+    width: 450px;
+}
+
+.skill-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.skill-list li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.roadmap-section,
+.project-section {
+    margin-top: 35px;
+}
+
+.roadmap-card,
+.project-card {
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.roadmap-card strong,
+.project-card strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+
+.roadmap-card p,
+.project-card p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.loading-state,
+.empty-state {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.roadmap-card,
+.project-card,
+.skill-card,
+.summary-card {
+    transition: transform 0.2s ease;
+}
+
+.roadmap-card:hover,
+.project-card:hover,
+.skill-card:hover,
+.summary-card:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .analysis-container {
+        padding: 20px;
+    }
+
+    .skill-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .analysis-container {
+        padding: 15px;
+    }
+
+    .analysis-title,
+    .analysis-description {
+        text-align: center;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+}
