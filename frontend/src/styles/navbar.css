@@ -33,8 +33,11 @@
 }
 
 .logout-btn {
-    padding: 8px 14px;
+    padding: 12px 20px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
     cursor: pointer;
+    background-color: white;
 }
 
 @media (max-width: 768px) {

@@ -49,6 +49,12 @@
     width: 100%;
     padding: 12px;
     cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: white;
 }
 
 .auth-btn:disabled {

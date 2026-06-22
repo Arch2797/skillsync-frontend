@@ -56,11 +56,20 @@
     margin-bottom: 20px;
     box-sizing: border-box;
     font-size: 16px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    background-color: white;
 }
 
 .goal-btn {
     padding: 12px 20px;
     cursor: pointer;
+     border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: white;
 }
 
 .goal-btn:disabled {
@@ -96,6 +105,17 @@
     margin-top: auto;
     padding: 12px 20px;
     cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: white;
+}
+
+.goal-btn:hover,
+.role-btn:hover {
+    opacity: 0.9;
 }
 
 .goal-card:hover,

@@ -47,7 +47,13 @@
 .upload-btn {
     padding: 12px 20px;
     cursor: pointer;
+    border: none;
+    border-radius: 8px;
     min-width: 180px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: white;
 }
 
 .upload-btn:disabled {
