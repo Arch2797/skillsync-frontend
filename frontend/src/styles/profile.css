@@ -5,11 +5,12 @@
 }
 
 .profile-title {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .profile-description {
     line-height: 1.6;
+    margin-bottom: 20px;
 }
 
 .profile-card {
