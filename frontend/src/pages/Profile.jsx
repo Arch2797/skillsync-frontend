@@ -1,122 +1,115 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
+import "../styles/profile.css";
 
 function Profile() {
+  const [profileData, setProfileData] = useState({
+    experience_years: 0,
+    has_career_gap: false,
+    career_gap_months: 0,
+  });
 
-    const [profileData, setProfileData] = useState({
-        experience_years: 0,
-        has_career_gap: false,
-        career_gap_months: 0,
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
+  const fetchProfile = async () => {
+    try {
+      const response = await API.get("/users/profile/");
+      setProfileData(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setProfileData({
+      ...profileData,
+
+      [name]: type === "checkbox" ? checked : value,
     });
+  };
 
-    useEffect(() => {
-        fetchProfile();  
-    }, []);
+  const handleUpdate = async (e) => {
+    e.preventDefault();
 
-    const fetchProfile = async () => {
-        try {
-            const response = await API.get(
-                "/users/profile/"
-            );
-            setProfileData(response.data);
-        
-        } catch (error) {
-            console.error(error);
-        }
-    };
+    try {
+      setSaving(true);
+      await API.put("/users/profile/", profileData);
+      alert("Profile Updated successfully");
+    } catch (error) {
+      console.error(error);
+      alert("Failed to update profile");
+    } finally {
+      setSaving(false);
+    }
+  };
 
-    const handleChange = (e) => {
-        const { name, value, type, checked } = e.target;
+  return (
+    <div>
+      <Navbar />
+      <div className="profile-container">
+        <h1 className="profile-title">User Profile</h1>
 
-        setProfileData({
-            ...profileData,
-
-            [name]:
-            type === "checkbox"
-            ? checked
-            : value
-        });
-
-    };
-
-    const handleUpdate = async (e) => {
-        e.preventDefault();
-
-        try {
-            await API.put(
-                "/users/profile/",
-                profileData
-            );
-            alert("Profile Updated successfully");
-
-        } catch (error) {
-            console.error(error);
-            alert("Failed to update profile");
-        }
-    };
-
-    return (
-      <div>
-        <Navbar/>
-        <h1>User Profile</h1>
-        
-        <p>
-          Manage your career background
-          information including experience
-          and career gap details.
+        <p className="profile-description">
+          Manage your career background information including experience and
+          career gap details.
         </p>
 
-        <hr/>
+        <hr />
+        <div className="profile-card">
+          <form onSubmit={handleUpdate}>
+            <div className="form-group">
+              <label className="form-label">Experience Years</label>
 
-        <form onSubmit={handleUpdate}>
-
-          <div>
-            <lable>Experience Years</lable>
-            <br />
-            <input
-              type="number"
-              name="experience_years"
-              placeholder="Experience"
-              value={profileData.experience_years}
-              onChange={handleChange}
-            />
-          </div>
-          <br />
-
-          <div>
-            <label>
-              Do you have a career gap?
-              <input
-                type="checkbox"
-                name="has_career_gap"
-                checked={profileData.has_career_gap}
-                onChange={handleChange}
-              />
-            </label>
-          </div>
-          <br />
-
-          {profileData.has_career_gap && (
-            <div>
-              <lable>Career Gap (Months)</lable>
-              <br />
               <input
                 type="number"
-                name="career_gap_months"
-                placeholder="Career Gap Months"
-                value={profileData.career_gap_months}
+                name="experience_years"
+                placeholder="Experience"
+                value={profileData.experience_years}
                 onChange={handleChange}
+                className="form-input"
               />
             </div>
-          )}
-          <br />
+            <div className="form-group">
+              <div className="checkbox-group">
+                <input
+                  type="checkbox"
+                  name="has_career_gap"
+                  checked={profileData.has_career_gap}
+                  onChange={handleChange}
+                />
+                <label>Do you have a career gap?</label>
+              </div>
+            </div>
 
-          <button type="submit">Save Profile</button>
-          
-        </form>
+            {profileData.has_career_gap && (
+              <div className="form-group">
+                <label className="form-label">Career Gap (Months)</label>
+
+                <input
+                  type="number"
+                  name="career_gap_months"
+                  value={profileData.career_gap_months}
+                  onChange={handleChange}
+                  className="form-input"
+                />
+              </div>
+            )}
+
+            <button type="submit" className="save-btn" disabled={saving}>
+              {saving ? "Saving..." : "Save Profile"}
+            </button>
+          </form>
+        </div>
       </div>
-    );
+    </div>
+  );
 }
 
 export default Profile;
