@@ -1,71 +1,88 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
+import "../styles/auth.css";
 
 function Signup() {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
 
-    const [formData, setFormData] = useState({
-        email: "",
-        password: "",
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
+  };
 
-    const navigate = useNavigate();
+  const handleSignup = async (e) => {
+    e.preventDefault();
 
-    const handleChange = (e) => {
+    try {
+      setLoading(true);
+      await API.post("/users/signup/", formData);
 
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
-    };
+      alert("Signup successful");
 
-    const handleSignup = async (e) => {
+      navigate("/");
+    } catch (error) {
+      console.error(error);
 
-        e.preventDefault();
+      alert("Signup failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        try {
-            await API.post(
-                "/users/signup/",
-                formData
-            );
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1 className="auth-title">SkillSync Signup</h1>
+        <p className="auth-description">
+          Create your account and start analyzing your career readiness.
+        </p>
 
-            alert("Signup successful");
+        <form onSubmit={handleSignup}>
+          <div className="form-group">
+            <label className="form-label"> Email </label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter email"
+              value={formData.email}
+              onChange={handleChange}
+              className="form-input"
+            />
+          </div>
 
-            navigate("/");
+          <div className="form-group">
+            <label className="form-label"> Password </label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
+              className="form-input"
+            />
+          </div>
 
-        } catch (error) {
-            console.error(error);
+          <button type="submit" className="auth-btn" disabled={loading}>
+            {loading ? "Creating Account..." : "Signup"}
+          </button>
+        </form>
 
-            alert("Signup failed");
-        }
-    };
-
-    return (
-        <div>
-            <h1>SkillSync Signup</h1>
-
-            <form onSubmit={handleSignup}>
-
-                <input type="email" name="email" placeholder="Enter email" value={formData.email} onChange={handleChange} />
-
-                <br /><br />
-
-                <input type="password" name="password" placeholder="Enter password" value={formData.password} onChange={handleChange} />
-
-                <br /><br />
-
-                <button type="submit">Signup</button>
-
-            </form>
-
-            <br />
-
-            <Link to="/">
-            Already have account? Login
-            </Link>
-
+        <div className="auth-footer">
+          <Link to="/">Already have account? Login</Link>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
 
 export default Signup;
