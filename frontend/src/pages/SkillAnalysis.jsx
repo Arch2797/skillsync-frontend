@@ -3,11 +3,17 @@ import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
 import "../styles/skillAnalysis.css";
+import Message from "../components/Message";
 
 function SkillAnalysis() {
   const [analysisData, setAnalysisData] = useState(null);
 
   const [loading, setLoading] = useState(true);
+
+  const [message, setMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   const navigate = useNavigate();
 
@@ -22,7 +28,10 @@ function SkillAnalysis() {
       const targetRole = profileResponse.data.target_role;
 
       if (!targetRole) {
-        alert("Please select a target role");
+        setMessage({
+          type: "error",
+          text: "Please select a target role first.",
+        });
 
         navigate("/career-goal");
 
@@ -37,7 +46,10 @@ function SkillAnalysis() {
       console.error(error);
 
       if (error.response?.data?.detail) {
-        alert("Please upload resume first");
+        setMessage({
+          type: "error",
+          text: "Please upload a resume before running analysis.",
+        });
 
         navigate("/upload");
       }
@@ -84,6 +96,9 @@ function SkillAnalysis() {
           Understand your role readiness, missing skills, roadmap, and
           recommended projects.
         </p>
+
+        <Message type={message.type} text={message.text} />
+
         <hr />
         <div className="summary-cards">
           <div className="summary-card">
@@ -101,6 +116,7 @@ function SkillAnalysis() {
             </p>
           </div>
         </div>
+
         <div className="skills-section">
           <div className="skill-card">
             <h2>Matched Skills</h2>
@@ -114,6 +130,7 @@ function SkillAnalysis() {
               </ul>
             )}
           </div>
+
           <div className="skill-card">
             <h2>Missing Skills</h2>
             {analysisData.missing_skills.length === 0 ? (
@@ -127,6 +144,7 @@ function SkillAnalysis() {
             )}
           </div>
         </div>
+
         <div className="roadmap-section">
           <h2>Learning Roadmap</h2>
           {analysisData.learning_roadmap.length === 0 ? (
@@ -140,6 +158,7 @@ function SkillAnalysis() {
             ))
           )}
         </div>
+
         <div className="project-section">
           <h2>Recommended Projects</h2>
           {analysisData.recommended_projects.length === 0 ? (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
 import "../styles/auth.css";
+import Message from "../components/Message";
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,11 @@ function Signup() {
   });
 
   const [loading, setLoading] = useState(false);
+
+  const [message, setMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   const navigate = useNavigate();
 
@@ -27,13 +33,19 @@ function Signup() {
       setLoading(true);
       await API.post("/users/signup/", formData);
 
-      alert("Signup successful");
+      setMessage({
+        type: "success",
+        text: "Signup successful",
+      });
 
       navigate("/");
     } catch (error) {
       console.error(error);
 
-      alert("Signup failed");
+      setMessage({
+        type: "error",
+        text: "Signup failed",
+      });
     } finally {
       setLoading(false);
     }
@@ -46,6 +58,8 @@ function Signup() {
         <p className="auth-description">
           Create your account and start analyzing your career readiness.
         </p>
+
+        <Message type={message.type} text={message.text} />
 
         <form onSubmit={handleSignup}>
           <div className="form-group">

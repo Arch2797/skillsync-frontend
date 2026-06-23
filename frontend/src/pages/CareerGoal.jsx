@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
 import "../styles/careerGoal.css";
+import Message from "../components/Message";
 
 function CareerGoal() {
   const [targetRole, setTargetRole] = useState("");
@@ -10,6 +11,11 @@ function CareerGoal() {
   const [roles, setRoles] = useState([]);
 
   const [loading, setLoading] = useState(false);
+
+  const [message, setMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   const navigate = useNavigate();
 
@@ -24,19 +30,29 @@ function CareerGoal() {
         target_role: selectedRole,
       });
 
-      alert(`Target role set to ${selectedRole}`);
+      setMessage({
+        type: "success",
+        text: `Target role set to ${selectedRole}`,
+      });
 
       navigate("/analysis");
     } catch (error) {
       console.error(error);
 
-      alert("Failed to save target role");
+      setMessage({
+        type: "error",
+        text: "Failed to save target role",
+      });
     }
   };
 
   const handleManualRole = async () => {
     if (!targetRole.trim()) {
-      alert("Please enter target role");
+      setMessage({
+        type: "error",
+        text: "Please select a target role",
+      });
+
       return;
     }
     saveTargetRole(targetRole);
@@ -51,7 +67,11 @@ function CareerGoal() {
     } catch (error) {
       console.error(error);
 
-      alert("Please upload resume first");
+      setMessage({
+        type: "error",
+        text: "Please upload a resume first",
+      });
+
       navigate("/upload");
     } finally {
       setLoading(false);
@@ -72,6 +92,8 @@ function CareerGoal() {
         <hr />
         <div className="goal-sections">
           <div className="goal-card">
+            <Message type={message.type} text={message.text} />
+
             <h2>I Know My Target Role</h2>
 
             <label className="goal-label">Select Target Role</label>

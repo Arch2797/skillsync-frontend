@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
 import "../styles/auth.css";
+import Message from "../components/Message";
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,11 @@ function Login() {
   });
 
   const [loading, setLoading] = useState(false);
+
+  const [message, setMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   const navigate = useNavigate();
 
@@ -31,13 +37,19 @@ function Login() {
 
       localStorage.setItem("refresh", response.data.refresh);
 
-      alert("Login successful");
+      setMessage({
+        type: "success",
+        text: "Login successful",
+      });
 
       navigate("/dashboard");
     } catch (error) {
       console.error(error);
 
-      alert("Invalid email or password");
+      setMessage({
+        type: "error",
+        text: "Invalid email or password",
+      });
     } finally {
       setLoading(false);
     }
@@ -50,6 +62,8 @@ function Login() {
         <p className="auth-description">
           Sign in to continue your career growth journey.
         </p>
+
+        <Message type={message.type} text={message.text} />
 
         <form onSubmit={handleLogin}>
           <div className="form-group">

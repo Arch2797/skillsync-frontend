@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
 import "../styles/profile.css";
+import Message from "../components/Message";
 
 function Profile() {
   const [profileData, setProfileData] = useState({
@@ -11,6 +12,11 @@ function Profile() {
   });
 
   const [saving, setSaving] = useState(false);
+
+  const [message, setMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   useEffect(() => {
     fetchProfile();
@@ -41,10 +47,18 @@ function Profile() {
     try {
       setSaving(true);
       await API.put("/users/profile/", profileData);
-      alert("Profile Updated successfully");
+
+      setMessage({
+        type: "success",
+        text: "Profile Updated successfully",
+      });
     } catch (error) {
       console.error(error);
-      alert("Failed to update profile");
+
+      setMessage({
+        type: "error",
+        text: "Failed to update profile",
+      });
     } finally {
       setSaving(false);
     }
@@ -63,10 +77,11 @@ function Profile() {
 
         <hr />
         <div className="profile-card">
+          <Message type={message.type} text={message.text} />
+
           <form onSubmit={handleUpdate}>
             <div className="form-group">
               <label className="form-label">Experience Years</label>
-
               <input
                 type="number"
                 name="experience_years"
@@ -76,6 +91,7 @@ function Profile() {
                 className="form-input"
               />
             </div>
+
             <div className="form-group">
               <div className="checkbox-group">
                 <input
@@ -91,7 +107,6 @@ function Profile() {
             {profileData.has_career_gap && (
               <div className="form-group">
                 <label className="form-label">Career Gap (Months)</label>
-
                 <input
                   type="number"
                   name="career_gap_months"

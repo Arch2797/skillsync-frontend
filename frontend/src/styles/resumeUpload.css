@@ -63,7 +63,18 @@
 
 .message {
     margin-top: 20px;
-    font-weight: 500px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    background-color: #fee2e2;
+    color: #991b1b;
 }
 
 @media (max-width: 768px) {
