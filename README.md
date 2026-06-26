@@ -37,6 +37,9 @@ The frontend is built with React using Vite, and communicates with the Django RE
 **Styling**
 - CSS3
 
+**Deployment**
+- Vercel
+
 ---
 
 ## Project Structure
@@ -93,7 +96,14 @@ The application will run at:
 http://localhost:5173/
 ```
 
-> **Note:** Ensure the SkillSync Backend is running at `http://127.0.0.1:8000/` before starting the frontend.
+> **Note:** For local development, ensure the SkillSync Backend is running at `http://127.0.0.1:8000/`. The deployed frontend communicates with the production backend hosted on Render.
+
+---
+
+## Live Demo
+
+- **Frontend:** https://skillsync-frontend-rho.vercel.app
+- **Backend API:** https://skillsync-backend-5k38.onrender.com
 
 ---
 
